@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soniya Gautam | 3D Portfolio</title>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  }
+}
+</script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080617;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+#bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8,6,23,0.8);
+    backdrop-filter: blur(15px);
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #b98cff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #b98cff;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 130px 10% 70px;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 650px;
+    z-index: 2;
+}
+
+.tag {
+    color: #bd91ff;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+h1 {
+    font-size: clamp(45px, 7vw, 85px);
+    margin: 20px 0;
+    line-height: 1.1;
+}
+
+h1 span {
+    background: linear-gradient(90deg,#a78bfa,#38bdf8,#f0abfc);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    color: #c4b5fd;
+    margin-bottom: 20px;
+    font-size: 23px;
+}
+
+p {
+    color: #b8b5cb;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 28px;
+    background: linear-gradient(90deg,#8b5cf6,#38bdf8);
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px #8b5cf6;
+}
+
+section {
+    padding: 100px 10%;
+    position: relative;
+}
+
+.section-title {
+    font-size: 38px;
+    margin-bottom: 35px;
+    color: #c4a4ff;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(185,140,255,0.25);
+    border-radius: 18px;
+    padding: 28px;
+    backdrop-filter: blur(15px);
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-12px) rotateX(4deg);
+    box-shadow: 0 15px 35px rgba(139,92,246,0.25);
+    border-color: #a78bfa;
+}
+
+.card h3 {
+    color: #c4b5fd;
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 14px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skill {
+    padding: 14px 22px;
+    border-radius: 30px;
+    background: rgba(139,92,246,0.15);
+    border: 1px solid #7955b7;
+    color: #ddd0ff;
+}
+
+.contact {
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #aaa;
+    border-top: 1px solid #29213e;
+}
+
+@media(max-width:600px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    nav a {
+        margin-left: 8px;
+        font-size: 11px;
+    }
+
+    .hero {
+        padding-left: 7%;
+    }
+
+    section {
+        padding: 75px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<nav>
+    <div class="logo">SONIYA.</div>
+    <div>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <div class="hero-content">
+        <div class="tag">WELCOME TO MY DIGITAL WORLD</div>
+
+        <h1>Hi, I'm <span>Soniya Gautam</span></h1>
+
+        <h2>Aspiring Java Full Stack Developer</h2>
+
+        <p>
+            BCA student passionate about Java,
+            Web Development and AI Integration.
+            I love creating innovative digital experiences
+            and learning new technologies.
+        </p>
+
+        <a href="#projects" class="btn">Explore My Work ↗</a>
+    </div>
+</div>
+
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="card">
+        <h3>My Journey</h3>
+        <p>
+            I am pursuing Bachelor in Computer Applications
+            and Engineering. I am interested in Java Full Stack
+            Development, problem solving and AI integration.
+            My goal is to build useful and creative applications.
+        </p>
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">My Skills</h2>
+    <div class="skills">
+        <div class="skill">Java</div>
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">Python</div>
+        <div class="skill">DBMS</div>
+        <div class="skill">Operating System</div>
+        <div class="skill">Linux</div>
+        <div class="skill">Algorithms</div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="section-title">My Projects</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>01. Hotel Management</h3>
+            <p>A project focused on hotel management and reservations.</p>
+        </div>
+
+        <div class="card">
+            <h3>02. Number Guessing Game</h3>
+            <p>A beginner-friendly Java programming project.</p>
+        </div>
+
+        <div class="card">
+            <h3>03. Sunflaws Website</h3>
+            <p>A creative website project currently in progress.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <h2 class="section-title">Let's Connect</h2>
+    <p>Interested in technology, innovation and new opportunities.</p>
+
+    <a class="btn" href="https://github.com/sonii-lang"
+       target="_blank">Visit My GitHub ↗</a>
+
+    <a class="btn"
+       href="https://www.linkedin.com/in/soniya-gautam-1b580439b/"
+       target="_blank">LinkedIn ↗</a>
+</section>
+
+<footer>
+    © 2026 Soniya Gautam | Personal Portfolio
+</footer>
+
+<script type="module">
+import * as THREE from 'three';
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+    75,
+    window.innerWidth / window.innerHeight,
+    0.1,
+    1000
+);
+
+const renderer = new THREE.WebGLRenderer({
+    canvas: document.querySelector('#bg'),
+    alpha: true,
+    antialias: true
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+
+camera.position.z = 7;
+
+// Main glowing 3D object
+
+const geometry = new THREE.TorusKnotGeometry(1.1, 0.32, 120, 16);
+
+const material = new THREE.MeshStandardMaterial({
+    color: 0x9b5cff,
+    metalness: 0.7,
+    roughness: 0.2,
+    emissive: 0x32106b
+});
+
+const object = new THREE.Mesh(geometry, material);
+object.position.set(2.4, 0, 0);
+scene.add(object);
+
+// Lights
+
+const light1 = new THREE.PointLight(0x9b5cff, 35);
+light1.position.set(3, 3, 4);
+scene.add(light1);
+
+const light2 = new THREE.PointLight(0x38bdf8, 25);
+light2.position.set(-4, -2, 3);
+scene.add(light2);
+
+scene.add(new THREE.AmbientLight(0xffffff, 1));
+
+// Floating particles
+
+const particlesGeometry = new THREE.BufferGeometry();
+const count = 1200;
+const positions = new Float32Array(count * 3);
+
+for(let i = 0; i < count * 3; i++) {
+    positions[i] = (Math.random() - 0.5) * 25;
+}
+
+particlesGeometry.setAttribute(
+    'position',
+    new THREE.BufferAttribute(positions, 3)
+);
+
+const particlesMaterial = new THREE.PointsMaterial({
+    color: 0xb99aff,
+    size: 0.035
+});
+
+const particles = new THREE.Points(
+    particlesGeometry,
+    particlesMaterial
+);
+
+scene.add(particles);
+
+// Animation
+
+function animate() {
+    requestAnimationFrame(animate);
+
+    object.rotation.x += 0.003;
+    object.rotation.y += 0.006;
+
+    particles.rotation.y += 0.0005;
+
+    renderer.render(scene, camera);
+}
+
+animate();
+
+// Responsive screen
+
+window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+
+</body>
+</html>
